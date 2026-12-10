@@ -35,6 +35,7 @@ import {
   insertOrder,
   insertStatusLog,
   type Address,
+  type OrderItem,
 } from '@/lib/database';
 import { openWhatsAppBill } from '@/lib/whatsapp';
 import { uploadOrderFile } from '@/lib/storage';
@@ -301,7 +302,7 @@ export default function CheckoutPage() {
       setPlacing(false);
       orderPlacedRef.current = false;
       toast.error('Order is taking too long. Please try again or contact support.');
-    }, 30000);
+    }, 300000);
 
     try {
       const orderNumber = `PO4U-${Date.now().toString(36).toUpperCase()}`;
@@ -310,14 +311,31 @@ export default function CheckoutPage() {
       const deliveryLabel =
         shippingMethods.find((m) => m.type === selectedCourier)?.label ?? selectedCourier;
 
-      const itemsWithUrls = await Promise.all(
-        items.map(async (item) => {
-          const rawFile = fileObjects[item.id];
-          if (!rawFile) return item;
+      // Upload every file and block the order until each one has a valid URL
+      const itemsWithUrls: OrderItem[] = [];
+      for (const item of items) {
+        const rawFile = fileObjects[item.id];
+        if (!rawFile && !item.fileUrl) {
+          throw new Error(
+            `The file "${item.fileName}" is not ready. Please go back and re-upload your documents, then try again.`
+          );
+        }
+        if (rawFile) {
           const uploadedFile = await uploadOrderFile(rawFile, orderNumber, item.id);
-          return { ...item, filePath: uploadedFile.path, fileUrl: uploadedFile.url };
-        })
-      );
+          if (!uploadedFile?.url) {
+            throw new Error(`We couldn't finish uploading "${item.fileName}". Please try again.`);
+          }
+          itemsWithUrls.push({
+            ...item,
+            filePath: uploadedFile.path,
+            fileUrl: uploadedFile.url,
+            url: uploadedFile.url,
+            downloadUrl: uploadedFile.url,
+          });
+        } else {
+          itemsWithUrls.push(item);
+        }
+      }
 
       const order = await insertOrder({
         order_number: orderNumber,

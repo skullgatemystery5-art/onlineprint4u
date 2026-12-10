@@ -70,6 +70,8 @@ export type OrderItem = {
   price: number;
   filePath?: string;
   fileUrl?: string;
+  url?: string;
+  downloadUrl?: string;
 };
 
 export type Order = {
