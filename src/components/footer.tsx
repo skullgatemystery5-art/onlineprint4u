@@ -15,7 +15,7 @@ export function Footer() {
             </p>
             <div className="flex gap-3">
               <a
-                href="https://wa.me/917858093865"
+                href="https://wa.me/917808981226"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/10 transition-colors hover:bg-white/20"
@@ -31,7 +31,7 @@ export function Footer() {
                 <Mail className="h-4 w-4" />
               </a>
               <a
-                href="tel:+917858093865"
+                href="tel:+917808981226"
                 className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/10 transition-colors hover:bg-white/20"
                 aria-label="Phone"
               >
@@ -74,11 +74,11 @@ export function Footer() {
             <ul className="space-y-3 text-sm text-secondary-foreground/70">
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                <span>Partliputra Colony, Near Ruban Hospital, Patna-800013</span>
+                <span>Near GOAL Institute, Gola Road, Patna, Bihar - 801503</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone className="h-4 w-4 shrink-0 text-primary" />
-                <span>+91 7858093865</span>
+                <span>+91 78089 81226</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="h-4 w-4 shrink-0 text-primary" />

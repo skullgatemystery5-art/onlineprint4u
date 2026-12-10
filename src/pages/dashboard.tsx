@@ -724,7 +724,7 @@ function generateInvoiceHTML(order: Order, customerName: string): string {
 
   <div class="footer">
     <p>Thank you for choosing ONLINE PRINT 4U!</p>
-    <p>For support: contact@onlineprint4u.in • +91 7858093865</p>
+    <p>For support: contact@onlineprint4u.in • +91 78089 81226</p>
     <p>This is a computer-generated invoice and does not require a signature.</p>
   </div>
 </body>

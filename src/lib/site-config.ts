@@ -8,9 +8,9 @@ export const siteConfig = {
   // Contact details
   contact: {
     email: 'contact@onlineprint4u.in',
-    phone: '+91 7858093865',
-    phoneRaw: '917858093865',
-    address: 'Partliputra Colony, Near Ruban Hospital, Patna-800013',
+    phone: '+91 78089 81226',
+    phoneRaw: '917808981226',
+    address: 'Near GOAL Institute, Gola Road, Patna, Bihar - 801503',
   },
 
   // UPI / QR Payment settings

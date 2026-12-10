@@ -45,13 +45,13 @@ export function Contact() {
               Reach out via the form, WhatsApp, email, or phone.
             </p>
             <div className="mt-8 space-y-4">
-              <a href="https://wa.me/917858093865" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 rounded-2xl border border-border bg-card p-4 transition-all hover:shadow-glow">
+              <a href="https://wa.me/917808981226" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 rounded-2xl border border-border bg-card p-4 transition-all hover:shadow-glow">
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600">
                   <MessageCircle className="h-5 w-5" />
                 </div>
                 <div>
                   <p className="font-display text-sm font-semibold">WhatsApp</p>
-                  <p className="text-sm text-muted-foreground">+91 7858093865 • Fastest response</p>
+                  <p className="text-sm text-muted-foreground">+91 78089 81226 • Fastest response</p>
                 </div>
               </a>
               <a href="mailto:contact@onlineprint4u.in" className="flex items-center gap-4 rounded-2xl border border-border bg-card p-4 transition-all hover:shadow-glow">
@@ -63,13 +63,13 @@ export function Contact() {
                   <p className="text-sm text-muted-foreground">contact@onlineprint4u.in</p>
                 </div>
               </a>
-              <a href="tel:+917858093865" className="flex items-center gap-4 rounded-2xl border border-border bg-card p-4 transition-all hover:shadow-glow">
+              <a href="tel:+917808981226" className="flex items-center gap-4 rounded-2xl border border-border bg-card p-4 transition-all hover:shadow-glow">
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
                   <Phone className="h-5 w-5" />
                 </div>
                 <div>
                   <p className="font-display text-sm font-semibold">Phone</p>
-                  <p className="text-sm text-muted-foreground">+91 7858093865</p>
+                  <p className="text-sm text-muted-foreground">+91 78089 81226</p>
                 </div>
               </a>
               <div className="flex items-center gap-4 rounded-2xl border border-border bg-card p-4">
@@ -78,7 +78,7 @@ export function Contact() {
                 </div>
                 <div>
                   <p className="font-display text-sm font-semibold">Address</p>
-                  <p className="text-sm text-muted-foreground">Partliputra Colony, Near Ruban Hospital, Patna-800013</p>
+                  <p className="text-sm text-muted-foreground">Near GOAL Institute, Gola Road, Patna, Bihar - 801503</p>
                 </div>
               </div>
             </div>
@@ -98,7 +98,7 @@ export function Contact() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
                   <Label htmlFor="phone">Phone</Label>
-                  <Input id="phone" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder="+91 7858093865" />
+                  <Input id="phone" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder="+91 78089 81226" />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="subject">Subject</Label>

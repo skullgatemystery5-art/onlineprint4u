@@ -73,6 +73,43 @@ import { getOrderFileUrl } from '@/lib/storage';
 
 const statusOptions = ['placed', 'processing', 'packed', 'shipped', 'out_for_delivery', 'delivered', 'cancelled'];
 
+type OrderItemRow = {
+  fileName: string;
+  fileType?: string;
+  pages: number;
+  copies: number;
+  printType?: string;
+  side?: string;
+  paperGsm?: string;
+  binding?: string;
+  lamination?: string;
+  premiumPhoto?: boolean;
+  notes?: string;
+  price: number;
+  filePath?: string;
+  fileUrl?: string;
+  file_url?: string;
+  url?: string;
+  downloadUrl?: string;
+  file?: { url?: string; downloadUrl?: string };
+};
+
+function resolveItemFileUrl(item: OrderItemRow): string | null {
+  const candidates = [
+    item.fileUrl,
+    item.file_url,
+    item.url,
+    item.downloadUrl,
+    item.file?.url,
+    item.file?.downloadUrl,
+    item.filePath,
+  ];
+  for (const candidate of candidates) {
+    if (candidate && /^https?:\/\//i.test(candidate)) return candidate;
+  }
+  return null;
+}
+
 export default function AdminPage() {
   const navigate = useNavigate();
   const { user, profile, loading: authLoading } = useAuth();
@@ -492,6 +529,9 @@ export default function AdminPage() {
                               filePath?: string;
                               fileUrl?: string;
                               file_url?: string;
+                              url?: string;
+                              downloadUrl?: string;
+                              file?: { url?: string; downloadUrl?: string };
                             }>;
                             return (
                               <>
@@ -532,17 +572,34 @@ export default function AdminPage() {
                                       <span>{order.shipping_address} — {order.shipping_pincode}</span>
                                     </p>
                                   </td>
-                                  <td className="py-3 pr-4 max-w-[220px]">
+                                  <td className="py-3 pr-4 max-w-[260px]">
                                     <p className="text-xs text-muted-foreground">{orderItems.length} item(s)</p>
-                                    <div className="mt-1 flex flex-wrap gap-1">
-                                      {orderItems.slice(0, 2).map((item, i) => (
-                                        <span key={i} className="rounded-md bg-muted px-2 py-0.5 text-xs">
-                                          {item.fileName} ({item.pages}p × {item.copies})
-                                        </span>
-                                      ))}
-                                      {orderItems.length > 2 && (
-                                        <span className="text-xs text-primary">+{orderItems.length - 2} more</span>
-                                      )}
+                                    <div className="mt-1 flex flex-col gap-1">
+                                      {orderItems.map((item, i) => {
+                                        const itemFileUrl = resolveItemFileUrl(item);
+                                        return (
+                                          <div key={i} className="flex flex-wrap items-center gap-1">
+                                            <span className="rounded-md bg-muted px-2 py-0.5 text-xs">
+                                              {item.fileName} ({item.pages}p × {item.copies})
+                                            </span>
+                                            {itemFileUrl ? (
+                                              <a
+                                                href={itemFileUrl}
+                                                download={item.fileName}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="inline-flex items-center gap-1 rounded-md bg-emerald-500/10 px-2 py-0.5 text-xs font-medium text-emerald-600 transition-colors hover:bg-emerald-500/20"
+                                              >
+                                                <Download className="h-3 w-3" /> Download
+                                              </a>
+                                            ) : (
+                                              <span className="rounded-md bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground">
+                                                (No file URL saved)
+                                              </span>
+                                            )}
+                                          </div>
+                                        );
+                                      })}
                                     </div>
                                   </td>
                                   <td className="py-3 pr-4 font-semibold">{formatINR(order.total)}</td>
@@ -595,12 +652,12 @@ export default function AdminPage() {
                                     </Button>
                                   </td>
                                   <td className="py-3 pr-4">
-                                    {orderItems.some((item) => getOrderFileUrl(item.fileUrl ?? item.filePath ?? item.file_url ?? '')) ? (
+                                    {orderItems.some((item) => resolveItemFileUrl(item)) ? (
                                       <div className="flex flex-col gap-1">
                                         {orderItems
-                                          .filter((item) => getOrderFileUrl(item.fileUrl ?? item.filePath ?? item.file_url ?? ''))
+                                          .filter((item) => resolveItemFileUrl(item))
                                           .map((item, i) => {
-                                            const fileLink = getOrderFileUrl(item.fileUrl ?? item.filePath ?? item.file_url ?? '');
+                                            const fileLink = resolveItemFileUrl(item);
                                             return fileLink ? (
                                               <a
                                                 key={`${item.filePath ?? item.fileUrl}-${i}`}
@@ -628,6 +685,7 @@ export default function AdminPage() {
                                           <h4 className="mb-2 font-display text-sm font-semibold">Full Printing Requirements</h4>
                                           <div className="space-y-2">
                                             {orderItems.map((item, i) => {
+                                              const itemFileUrl = resolveItemFileUrl(item);
                                               const typeLabel = item.printType === 'bw' ? 'B&W' : 'Color';
                                               const sideLabel = item.side === 'double' ? 'Double' : 'Single';
                                               const bindingLabel = item.binding !== 'none' ? ` | ${item.binding}` : '';
@@ -645,9 +703,9 @@ export default function AdminPage() {
                                                     </div>
                                                     <div className="text-right">
                                                       <p className="text-sm font-semibold">{formatINR(item.price)}</p>
-                                                      {getOrderFileUrl(item.fileUrl ?? item.filePath ?? item.file_url ?? '') && (
+                                                      {itemFileUrl ? (
                                                         <a
-                                                          href={getOrderFileUrl(item.fileUrl ?? item.filePath ?? item.file_url ?? '') ?? undefined}
+                                                          href={itemFileUrl}
                                                           download={item.fileName}
                                                           target="_blank"
                                                           rel="noopener noreferrer"
@@ -655,6 +713,10 @@ export default function AdminPage() {
                                                         >
                                                           <Download className="h-3 w-3" /> Download File
                                                         </a>
+                                                      ) : (
+                                                        <span className="mt-1 text-[10px] text-muted-foreground">
+                                                          (No file URL saved)
+                                                        </span>
                                                       )}
                                                     </div>
                                                   </div>
@@ -1217,7 +1279,7 @@ export default function AdminPage() {
                       <h3 className="mb-3 font-display text-sm font-semibold">WhatsApp Notifications</h3>
                       <div>
                         <Label className="text-xs">WhatsApp Phone (with country code, no +)</Label>
-                        <Input value={settingsForm.whatsapp_phone ?? ''} onChange={(e) => setSettingsForm({ ...settingsForm, whatsapp_phone: e.target.value })} placeholder="917858093865" />
+                        <Input value={settingsForm.whatsapp_phone ?? ''} onChange={(e) => setSettingsForm({ ...settingsForm, whatsapp_phone: e.target.value })} placeholder="917808981226" />
                       </div>
                     </div>
 
