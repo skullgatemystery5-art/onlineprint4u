@@ -104,7 +104,7 @@ function buildCustomerEmailBody(order, timestamp) {
         `Shipping: Rs. ${order.shipping_cost?.toFixed(2)}\n` +
         `TOTAL PAID: Rs. ${order.total?.toFixed(2)}\n` +
         `Payment: ${getPaymentLabel(order.payment_method)} (${order.payment_status})\n\n` +
-        `We will notify you when your order is shipped. For any queries, contact us at contact@onlineprint4u.in or +91 7858093865.\n\n` +
+        `We will notify you when your order is shipped. For any queries, contact us at contact@onlineprint4u.in or +91 7808981226.\n\n` +
         `Thank you for choosing Online Print 4U!`);
 }
 /**
@@ -168,7 +168,7 @@ async function sendWhatsApp(to, message) {
         return `error:${String(e)}`;
     }
 }
-const OWNER_WHATSAPP = process.env.OWNER_WHATSAPP || "917858093865";
+const OWNER_WHATSAPP = process.env.OWNER_WHATSAPP || "917808981226";
 exports.orderTrigger = functions
     .region('asia-south1')
     .firestore.document("orders/{orderId}")

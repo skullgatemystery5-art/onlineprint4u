@@ -78,7 +78,7 @@ export function Contact() {
                 </div>
                 <div>
                   <p className="font-display text-sm font-semibold">Address</p>
-                  <p className="text-sm text-muted-foreground">Near GOAL Institute, Gola Road, Patna, Bihar - 801503</p>
+                  <p className="text-sm text-muted-foreground">Near Goal Institute, Gola Road, Patna, Bihar - 801503</p>
                 </div>
               </div>
             </div>

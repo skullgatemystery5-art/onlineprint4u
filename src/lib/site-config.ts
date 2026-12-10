@@ -10,7 +10,7 @@ export const siteConfig = {
     email: 'contact@onlineprint4u.in',
     phone: '+91 78089 81226',
     phoneRaw: '917808981226',
-    address: 'Near GOAL Institute, Gola Road, Patna, Bihar - 801503',
+    address: 'Near Goal Institute, Gola Road, Patna, Bihar - 801503',
   },
 
   // UPI / QR Payment settings

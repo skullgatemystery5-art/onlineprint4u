@@ -74,7 +74,7 @@ export function Footer() {
             <ul className="space-y-3 text-sm text-secondary-foreground/70">
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                <span>Near GOAL Institute, Gola Road, Patna, Bihar - 801503</span>
+                <span>Near Goal Institute, Gola Road, Patna, Bihar - 801503</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone className="h-4 w-4 shrink-0 text-primary" />
