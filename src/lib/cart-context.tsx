@@ -14,9 +14,28 @@ import {
   type CourierType,
   type ShippingMethod,
 } from './shipping';
+import type { StationeryProduct } from './stationery';
+
+export type CartStationeryItem = {
+  product_id: string;
+  name: string;
+  category: string;
+  pack_info: string;
+  price: number;
+  qty: number;
+  image_url: string;
+};
 
 type CartContextType = {
   items: OrderItem[];
+  stationeryItems: CartStationeryItem[];
+  addStationery: (product: StationeryProduct, qty: number) => void;
+  updateStationeryQty: (productId: string, qty: number) => void;
+  removeStationeryItem: (productId: string) => void;
+  hasStationery: boolean;
+  stationerySubtotal: number;
+  stationeryTotalQty: number;
+  removeItem: (id: string) => void;
   fileObjects: Record<string, File>;
   addItem: (item: OrderItem, file?: File) => void;
   removeItem: (id: string) => void;
@@ -57,6 +76,14 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     }
   });
   const [fileObjects, setFileObjects] = useState<Record<string, File>>({});
+  const [stationeryItems, setStationeryItems] = useState<CartStationeryItem[]>(() => {
+    try {
+      const saved = localStorage.getItem('op4u_cart_stationery');
+      return saved ? JSON.parse(saved) as CartStationeryItem[] : [];
+    } catch {
+      return [];
+    }
+  });
   const [coupon, setCoupon] = useState<Coupon | null>(() => {
     try {
       const saved = localStorage.getItem('op4u_cart_coupon');
@@ -97,6 +124,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     try { localStorage.setItem('op4u_cart_items', JSON.stringify(items)); } catch { /* ignore */ }
   }, [items]);
   useEffect(() => {
+    try { localStorage.setItem('op4u_cart_stationery', JSON.stringify(stationeryItems)); } catch { /* ignore */ }
+  }, [stationeryItems]);
+  useEffect(() => {
     try { localStorage.setItem('op4u_cart_coupon', JSON.stringify(coupon)); } catch { /* ignore */ }
   }, [coupon]);
   useEffect(() => {
@@ -112,6 +142,43 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     if (file) {
       setFileObjects((prev) => ({ ...prev, [item.id]: file }));
     }
+  }, []);
+
+  const addStationery = useCallback((product: StationeryProduct, qty: number) => {
+    setStationeryItems((prev) => {
+      const existing = prev.find((s) => s.product_id === product.id);
+      if (existing) {
+        return prev.map((s) =>
+          s.product_id === product.id
+            ? { ...s, qty: Math.min(product.stock, s.qty + qty), price: product.price }
+            : s
+        );
+      }
+      return [
+        ...prev,
+        {
+          product_id: product.id,
+          name: product.name,
+          category: product.category,
+          pack_info: product.pack_info,
+          price: product.price,
+          qty: Math.min(product.stock, qty),
+          image_url: product.image_url,
+        },
+      ];
+    });
+  }, []);
+
+  const updateStationeryQty = useCallback((productId: string, qty: number) => {
+    setStationeryItems((prev) =>
+      qty <= 0
+        ? prev.filter((s) => s.product_id !== productId)
+        : prev.map((s) => (s.product_id === productId ? { ...s, qty } : s))
+    );
+  }, []);
+
+  const removeStationeryItem = useCallback((productId: string) => {
+    setStationeryItems((prev) => prev.filter((s) => s.product_id !== productId));
   }, []);
 
   const removeItem = useCallback((id: string) => {
@@ -152,11 +219,13 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const clearCart = useCallback(() => {
     setItems([]);
     setFileObjects({});
+    setStationeryItems([]);
     setCoupon(null);
     setCouponCode('');
     setPincode('');
     try {
       localStorage.removeItem('op4u_cart_items');
+      localStorage.removeItem('op4u_cart_stationery');
       localStorage.removeItem('op4u_cart_coupon');
       localStorage.removeItem('op4u_cart_coupon_code');
       localStorage.removeItem('op4u_cart_pincode');
@@ -169,6 +238,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const pincodeValid = isValidPincode(pincode);
   const isLocal = pincodeValid && isLocalPincode(pincode);
 
+  const stationerySubtotal = stationeryItems.reduce((sum, s) => sum + s.price * s.qty, 0);
+  const stationeryTotalQty = stationeryItems.reduce((sum, s) => sum + s.qty, 0);
   const subtotal = items.reduce((sum, i) => sum + i.price, 0);
   const shippingMethods = getShippingMethods(pincode, totalWeightGrams, subtotal);
   const selectedMethod = shippingMethods.find((m) => m.type === selectedCourier) ?? shippingMethods[0];
@@ -186,6 +257,13 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     <CartContext.Provider
       value={{
         items,
+        stationeryItems,
+        addStationery,
+        updateStationeryQty,
+        removeStationeryItem,
+        hasStationery: stationeryItems.length > 0,
+        stationerySubtotal,
+        stationeryTotalQty,
         fileObjects,
         addItem,
         removeItem,

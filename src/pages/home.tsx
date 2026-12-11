@@ -5,6 +5,7 @@ import { WhyChooseUs } from '@/components/home/why-choose-us';
 import { Services } from '@/components/home/services';
 import { Process } from '@/components/home/process';
 import { RateCard } from '@/components/home/rate-card';
+import { StationeryPromo } from '@/components/home/stationery-promo';
 import { UploadArea } from '@/components/home/upload-area';
 import { Reviews } from '@/components/home/reviews';
 import { FAQ } from '@/components/home/faq';
@@ -20,6 +21,7 @@ export default function HomePage() {
         <WhyChooseUs />
         <Services />
         <Process />
+        <StationeryPromo />
         <RateCard />
         <UploadArea />
         <Reviews />

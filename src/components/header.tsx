@@ -8,6 +8,7 @@ import { useCart } from '@/lib/cart-context';
 import { cn } from '@/lib/utils';
 
 const navLinks = [
+  { href: '/stationery', label: 'Stationery' },
   { href: '/#why-us', label: 'Why Us' },
   { href: '/#services', label: 'Services' },
   { href: '/#process', label: 'Process' },

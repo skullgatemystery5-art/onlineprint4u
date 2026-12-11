@@ -23,6 +23,7 @@ const OrderFailedPage = lazy(() => import('@/pages/order-failed'));
 const ForgotPasswordPage = lazy(() => import('@/pages/forgot-password'));
 const NotFoundPage = lazy(() => import('@/pages/not-found'));
 const ShippingPolicyPage = lazy(() => import('@/pages/shipping-policy'));
+const StationeryPage = lazy(() => import('@/pages/stationery'));
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
@@ -69,6 +70,7 @@ export default function App() {
               <Route path="/profile" element={<ProfilePage />} />
               <Route path="/delivery-details" element={<DeliveryDetailsPage />} />
               <Route path="/shipping-policy" element={<ShippingPolicyPage />} />
+              <Route path="/stationery" element={<StationeryPage />} />
               <Route path="/order/success" element={<OrderSuccessPage />} />
               <Route path="/order/failed" element={<OrderFailedPage />} />
               <Route path="*" element={<NotFoundPage />} />
