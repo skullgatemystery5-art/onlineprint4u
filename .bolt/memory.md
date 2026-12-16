@@ -2,32 +2,38 @@
 
 ## Product intent & audience
 
-- OnlinePrint4U — online printing services site imported verbatim from GitHub (`skullgatemystery5-art/onlineprint4u`).
-- Preservation rule: no changes to layout, text, pricing, colors, or functionality; only user-approved edits. Contact-detail updates and the delivery/shipping content were explicitly approved.
+- OnlinePrint4U (onlineprint4u.in) — online printing services site originally imported from GitHub (`skullgatemystery5-art/onlineprint4u`).
+- Original rule was "no changes to layout, text, pricing, colors, functionality"; user-approved edits allowed. Recent work: contact-detail updates, shipping policy content, file upload fix, and a full visual theme refresh (user-requested).
+- Rates confirmed accurate: B&W 70 GSM A4 ₹1/single, ₹0.50/double; Color ₹5/single, ₹4/double. ₹149 min order for Patna doorstep delivery; nationwide via India Post Speed Post & Shiprocket.
 
 ## Brand personality & voice
 
-- Established brand with authoritative existing copy; all content treated as immutable except where the user requests changes.
-- Support contact in copy uses +91 78089 81226 format as a tappable tel link.
+- Trust-forward print service; hero trust stats: "50K+ Pages Printed", "12K+ Happy Customers", "24/7 Online Ordering", "500+ Pin Codes Covered".
+- Support contact: +91 78089 81226 as tappable tel/WhatsApp links.
 
 ## Visual design & UX direction
 
-- Existing non-Tailwind styling preserved as-is.
-- Navbar pattern: top-level items (Services, Process, Rate Card, Reviews, FAQ, Contact) with dropdowns; "Delivery" (truck icon) sits between Rate Card and Reviews; hover/click dropdown on desktop, expandable sub-item on mobile that closes on navigation.
-- Footer organizes links in columns (e.g. Company column); Shipping Policy link lives there.
-- Policy pages pattern: page header (title + subtitle) above a clean white content card with numbered sections; delivery zones shown as a 2-column table (destination zone | estimated time).
+- Theme is CSS-variable driven; retheme globally from one place.
+- Palette: Print Cyan #0077B6 (headings, active nav, key icons, rate-card headers), Action Coral #F97316 / hover #EA580C (primary CTAs: Upload & Print Now, Calculate Price, Razorpay pay), Deep Ink #0F172A (headings/body, footer bg), Slate #475569 (secondary text), Off-White #F8FAFC (sections), White cards with #E2E8F0 borders, Emerald #10B981 (success states, free-delivery badges, WhatsApp button).
+- Typography: Plus Jakarta Sans (display/headings) + Inter (body), Google Fonts.
+- Hero: white-to-soft-cyan gradient; brand name highlighted in Print Cyan. Trust stat cards. 4-step workflow with cyan numbered badges.
+- Watch for hardcoded colors outside the variable system (e.g., floating calculator was hardcoded blue).
+- Navbar: top-level items (Why Us, Services, Process, Delivery, Rate Card, Reviews, FAQ, Contact) with dropdowns; "Delivery" (truck icon) between Process and Rate Card; cart icon; coral "Upload & Print Now" header CTA. Mobile: expandable sub-items that close on navigation.
+- Footer: Deep Ink bg, white text; column links incl. Shipping Policy link in Company column.
+- Policy pages pattern: header (title + subtitle) above white card with numbered sections; delivery zones as 2-column table.
+- Full mobile responsiveness; smooth hover transitions on buttons/cards.
 
 ## Decisions, constraints & rationale
 
-- Stack: Vite + React with Firebase (auth, storage, payments, cloud functions for order notifications); functions need `npm install` for types before build. Firebase config lives in a `.env` intentionally not copied to the local repo.
-- Contact details fully updated and verified codebase-wide: address "Near Goal Institute, Gola Road, Patna, Bihar - 801503" (note casing "Goal"); phone 7808981226 / +91 78089 81226 across tel links, WhatsApp, dashboard, receipts, and cloud-function notifications. Old numbers removed.
-- Local same-day delivery pincode list (800011–800015 etc., excludes 801503) deliberately untouched per no-changes rule.
-- File upload fix (done): customer files upload to Storage `orders/` at order placement in both cart/checkout paths; download URL saved under every field name the admin panel checks; submission blocked until all uploads succeed; 30s→5min safety timeout for large uploads (up to 200MB).
-- Admin Printing Requirements column was already correct; root cause was the upload side.
-- New route `/shipping-policy`: user-supplied title, subtitle, and three sections (delivery timelines table, transparent checkout-calculated charges, missing/delivered-parcel procedure with 24-hour support window). Nav "Delivery" dropdown + footer Company-column link added; nothing else changed.
+- Stack: Vite + React, Firebase (auth, storage, payments, cloud functions for order notifications); functions need `npm install` before build. Firebase config in a `.env` intentionally not copied locally.
+- Contact details: address "Ram Babu Market, Near GOAL Institute, Gola Road, Patna, Bihar - 801503" (newer wording supersedes earlier "Near Goal Institute" — user asked to confirm which is correct); phone 7808981226 / +91 78089 81226 across tel links, WhatsApp, dashboard, receipts, cloud-function notifications; old numbers removed.
+- Local same-day pincode list (800011–800015 etc., excludes 801503) deliberately untouched.
+- File upload fix (done): files upload to Storage `orders/` at order placement in both cart/checkout paths; download URL saved under every field name the admin panel checks; submission blocked until uploads succeed; 5-min timeout for large uploads (up to 200MB). Admin panel's Printing Requirements column was already correct.
+- Theme refresh done without touching pricing data, Firebase, Razorpay, admin routes, or nav functionality. Terms and Privacy Policy pages don't exist yet — no dead footer links added.
 - Broad codebase grep can hang (large generated folders) — narrow searches to source folders.
 
 ## Open questions & assumptions
 
-- Firebase env vars missing locally — auth/uploads/payments untestable in preview; user may supply config.
-- Whether pincode 801503 should be a local delivery area remains unresolved; the new policy page calls Gola Road "Patna Local," which may warrant confirmation against the pincode list.
+- Firebase env vars missing locally — auth/uploads/payments untestable in preview.
+- Footer address wording: "Ram Babu Market, Near GOAL Institute…" vs earlier "Near Goal Institute" — pending user confirmation.
+- Whether pincode 801503 (Gola Road) should be a local delivery area; policy page calls it "Patna Local" while the pincode list excludes it — unresolved.

@@ -15,10 +15,10 @@ import { Button } from '@/components/ui/button';
 import { RateChartModal } from '@/components/rate-chart-modal';
 
 const stats = [
-  { value: '50K+', label: 'Documents Printed' },
+  { value: '50K+', label: 'Pages Printed' },
   { value: '12K+', label: 'Happy Customers' },
   { value: '24/7', label: 'Online Ordering' },
-  { value: '500+', label: 'Cities Served' },
+  { value: '500+', label: 'Pin Codes Covered' },
 ];
 
 const steps = [
@@ -43,7 +43,7 @@ export function Hero() {
             Instant pricing • Doorstep delivery
           </div>
           <h1 className="font-display text-4xl font-bold tracking-tight text-balance sm:text-5xl lg:text-6xl animate-fade-up">
-            Online Print <span className="gradient-text">4U</span>
+            Online Print <span className="text-primary">4U</span>
           </h1>
           <p className="mt-4 text-lg text-muted-foreground text-balance sm:text-xl animate-fade-up" style={{ animationDelay: '0.1s' }}>
             Fast, Easy &amp; Reliable Online Document Printing. Upload your files,
