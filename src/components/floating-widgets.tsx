@@ -26,7 +26,7 @@ import { siteConfig } from '@/lib/site-config';
 import { isValidWhatsAppPhone } from '@/lib/whatsapp';
 
 const selectClass =
-  'rounded-lg border border-gray-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#25D366]/40 w-full';
+  'rounded-lg border border-gray-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#5F259F]/40 w-full';
 
 interface CalcResult {
   perPageRate: number;
@@ -131,7 +131,7 @@ export function FloatingWidgets() {
         <button
           onClick={() => setOpen(true)}
           aria-label="Open Print Cost Calculator"
-          className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#075E54] text-white shadow-lg transition-transform duration-200 hover:scale-110 hover:-rotate-3 active:scale-95"
+          className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#5F259F] text-white shadow-lg transition-transform duration-200 hover:scale-110 hover:-rotate-3 active:scale-95"
           style={{ transform: 'rotate(-4deg)' }}
         >
           <Calculator className="h-5 w-5" />
@@ -139,11 +139,11 @@ export function FloatingWidgets() {
         <button
           onClick={() => setOpen(true)}
           aria-label="Get Estimates"
-          className="relative mt-0.5 cursor-pointer rounded-sm border-2 border-[#25D366]/60 bg-[#DCF8C6] px-3 py-1 text-xs font-bold text-[#111B21] shadow-md transition-all duration-200 hover:shadow-lg active:scale-95"
+          className="relative mt-0.5 cursor-pointer rounded-sm border-2 border-[#F59E0B]/60 bg-[#FEF3C7] px-3 py-1 text-xs font-bold text-[#92400E] shadow-md transition-all duration-200 hover:shadow-lg active:scale-95"
           style={{ transform: 'rotate(3deg)', animation: 'estimate-tag-float 3s ease-in-out infinite' }}
         >
           Get estimates
-          <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 h-2 w-2 rounded-full bg-[#25D366] border border-white shadow" />
+          <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 h-2 w-2 rounded-full bg-[#7C3AED] border border-white shadow" />
         </button>
       </div>
 
@@ -152,7 +152,7 @@ export function FloatingWidgets() {
           <button
             onClick={() => navigate('/login')}
             aria-label="Login"
-            className="flex h-11 w-11 items-center justify-center rounded-full bg-[#075E54] text-white shadow-lg transition-transform duration-200 hover:scale-110 active:scale-95"
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-[#5F259F] text-white shadow-lg transition-transform duration-200 hover:scale-110 active:scale-95"
           >
             <LogIn className="h-5 w-5" />
           </button>
@@ -186,7 +186,7 @@ export function FloatingWidgets() {
             className="relative z-10 w-full max-w-lg rounded-2xl bg-white shadow-2xl overflow-hidden"
             style={{ animation: 'modal-scale-in 0.2s ease-out' }}
           >
-            <div className="bg-[#075E54] px-6 py-4 flex items-center justify-between">
+            <div className="bg-[#5F259F] px-6 py-4 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <Calculator className="h-5 w-5 text-white" />
                 <h2 className="text-lg font-bold text-white">Print Cost Calculator</h2>
@@ -368,7 +368,7 @@ export function FloatingWidgets() {
                   aria-checked={premiumPhoto}
                   onClick={() => { setPremiumPhoto((p) => !p); setResult(null); }}
                   className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors duration-200 focus:outline-none ${
-                    premiumPhoto ? 'bg-[#25D366]' : 'bg-gray-300'
+                    premiumPhoto ? 'bg-[#7C3AED]' : 'bg-gray-300'
                   }`}
                 >
                   <span
@@ -395,7 +395,7 @@ export function FloatingWidgets() {
 
               <button
                 onClick={calculate}
-                className="w-full rounded-xl bg-[#25D366] py-3 text-sm font-semibold text-white hover:bg-[#128C7E] active:scale-[0.98] transition-all duration-150 flex items-center justify-center gap-2"
+                className="w-full rounded-xl bg-gradient-to-br from-[#5F259F] to-[#7C3AED] py-3 text-sm font-semibold text-white hover:from-[#4C1D95] hover:to-[#4C1D95] active:scale-[0.98] transition-all duration-150 flex items-center justify-center gap-2"
               >
                 <Calculator className="h-4 w-4" />
                 Calculate Price
@@ -403,10 +403,10 @@ export function FloatingWidgets() {
 
               {result && (
                 <div
-                  className="rounded-xl border border-[#25D366]/30 bg-green-50 p-4 space-y-2"
+                  className="rounded-xl border border-[#7C3AED]/20 bg-violet-50 p-4 space-y-2"
                   style={{ animation: 'modal-scale-in 0.18s ease-out' }}
                 >
-                  <p className="text-sm font-semibold text-[#075E54] mb-3">Cost Breakdown</p>
+                  <p className="text-sm font-semibold text-[#5F259F] mb-3">Cost Breakdown</p>
                   <div className="flex justify-between text-sm text-gray-700">
                     <span>Per-Page Rate</span>
                     <span className="font-medium">{formatINR(result.perPageRate)}</span>
@@ -423,7 +423,7 @@ export function FloatingWidgets() {
                       <span className="font-medium">{val === 0 && label === 'Delivery Charges' ? 'Free' : formatINR(val)}</span>
                     </div>
                   ))}
-                  <div className="border-t border-[#25D366]/30 pt-2 flex justify-between text-base font-bold text-[#075E54]">
+                  <div className="border-t border-[#7C3AED]/20 pt-2 flex justify-between text-base font-bold text-[#5F259F]">
                     <span>Grand Total</span>
                     <span>{formatINR(result.grandTotal)}</span>
                   </div>
