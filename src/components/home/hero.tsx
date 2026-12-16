@@ -12,7 +12,6 @@ import {
   Clock,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
 import { RateChartModal } from '@/components/rate-chart-modal';
 
 const stats = [
@@ -90,21 +89,12 @@ export function Hero() {
         </div>
 
         <div className="mx-auto mt-14 grid max-w-3xl grid-cols-2 gap-6 sm:grid-cols-4 animate-fade-up" style={{ animationDelay: '0.4s' }}>
-          {stats.map((stat, i) => {
-            const pillColors = [
-              'bg-[#5F259F]',
-              'bg-[#06B6D4]',
-              'bg-[#EC4899]',
-              'bg-[#F59E0B]',
-            ];
-            return (
-              <div key={stat.label} className="text-center">
-                <div className={cn('mx-auto mb-2 h-1.5 w-10 rounded-full', pillColors[i % pillColors.length])} />
-                <div className="font-display text-2xl font-bold text-primary sm:text-3xl">{stat.value}</div>
-                <div className="mt-1 text-xs text-muted-foreground sm:text-sm">{stat.label}</div>
-              </div>
-            );
-          })}
+          {stats.map((stat) => (
+            <div key={stat.label} className="rounded-2xl border border-border bg-card py-4 shadow-sm">
+              <div className="font-display text-2xl font-bold text-primary sm:text-3xl">{stat.value}</div>
+              <div className="mt-1 text-xs text-muted-foreground sm:text-sm">{stat.label}</div>
+            </div>
+          ))}
         </div>
 
         <div className="mx-auto mt-12 flex max-w-2xl flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm text-muted-foreground animate-fade-up" style={{ animationDelay: '0.5s' }}>
