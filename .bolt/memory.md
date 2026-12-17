@@ -3,7 +3,7 @@
 ## Product intent & audience
 
 - OnlinePrint4U (onlineprint4u.in) — online printing services site originally imported from GitHub (`skullgatemystery5-art/onlineprint4u`).
-- Original rule was "no changes to layout, text, pricing, colors, functionality"; user-approved edits allowed. Recent work: contact-detail updates, shipping policy content, file upload fix, multiple theme refreshes (cyan → WhatsApp green/teal → PhonePe purple → current Facebook classic blue), removal of "Ram Babu Market" from the address.
+- Original rule was "no changes to layout, text, pricing, colors, functionality"; user-approved edits allowed. Recent work: contact-detail updates, shipping policy content, file upload fix, multiple theme refreshes (cyan → WhatsApp green/teal → PhonePe purple → Facebook classic blue → current dark "print shop" theme), removal of "Ram Babu Market" from the address.
 - Rates confirmed accurate: B&W 70 GSM A4 ₹1/single, ₹0.50/double; Color ₹5/single, ₹4/double. ₹149 min order for Patna doorstep delivery; nationwide via India Post Speed Post & Shiprocket.
 
 ## Brand personality & voice
@@ -14,17 +14,18 @@
 
 ## Visual design & UX direction
 
-- Theme is CSS-variable driven; retheme globally from one place. Watch for hardcoded colors outside the variable system (floating calculator previously hardcoded — now fixed through each retheme).
-- Current palette (Facebook classic UI, user-specified):
-  - Page/canvas background: #F0F2F5; cards and header bar pure white with subtle gray borders (#CED0D4 / #E4E6EB) and soft feed-style shadows (0 1px 2px rgba(0,0,0,0.1)).
-  - Brand/CTA: Facebook blue #1877F2, hover #166FE5, white text — logo/brand accent ("4U" highlight), primary buttons (Upload & Print Now, Calculate Price, Razorpay pay), active nav tabs, step badges, hero stat numbers.
-  - Secondary buttons/pill tags: #E4E6EB with hover #D8DADF and dark text (#050505).
-- Floating calculator: Facebook blue header bar, button, cost breakdown panel; light-blue estimate tag.
-- WhatsApp chat button intentionally kept WhatsApp-green (universally recognized) rather than blue — flag raised to user, response pending.
-- Navbar: top-level items (Why Us, Services, Process, Delivery, Rate Card, Reviews, FAQ, Contact) with dropdowns; cart icon; gradient→solid blue header CTA. Mobile: expandable sub-items closing on navigation.
-- Footer: dark bg, white text, column links incl. Shipping Policy.
-- Policy pages pattern: header (title + subtitle) above white card with numbered sections; delivery zones as 2-column table.
-- Full mobile responsiveness; smooth hover transitions; user emphasizes crisp high-contrast text.
+- Theme is CSS-variable driven; retheme globally from one place. Watch for hardcoded colors outside the variable system (floating calculator previously hardcoded — fixed each retheme, and dark-compatible now).
+- Current palette (dark "print shop" / ink-like dark charcoal-blue theme, user-requested):
+  - Page background: deep dark charcoal-blue; cards, upload boxes, rate tables are dark panels with light subtle borders.
+  - Text: off-white headings, soft gray secondary text — user cares about crisp contrast on dark.
+  - Accent: brand blue #1877F2 kept for buttons, links, highlights, logo "4U" — pops on dark; hover #166FE5.
+- Floating calculator: dark-compatible header bar, button, cost breakdown panel.
+- WhatsApp chat button intentionally kept WhatsApp-green (universally recognized) rather than theme accent — flag raised to user, response pending.
+- Navbar: top-level items (Why Us, Services, Process, Delivery, Rate Card, Reviews, FAQ, Contact) with dropdowns; cart icon; header CTA. Mobile: expandable sub-items closing on navigation.
+- Footer and auth-shell use dark panel (bg-secondary) — blend seamlessly with dark theme.
+- Policy pages pattern: header (title + subtitle) above card with numbered sections; delivery zones as 2-column table.
+- Full mobile responsiveness; smooth hover transitions.
+- Note: admin panel also renders dark via the same variable system; user hasn't confirmed preference.
 
 ## Decisions, constraints & rationale
 
@@ -40,5 +41,7 @@
 
 - Firebase env vars missing locally — auth/uploads/payments untestable in preview.
 - Whether pincode 801503 (Gola Road) should be a local delivery area; policy page calls it "Patna Local" while the pincode list excludes it — unresolved.
-- Whether the WhatsApp chat button should also become Facebook blue or stay green — pending user response.
-- User has changed theme three times; expect future rethemes — keep all colors routed through CSS variables.
+- Whether the WhatsApp chat button should match theme accent or stay green — pending user response.
+- Whether admin panel should stay dark or revert to light — pending user response.
+- Dark theme contrast on individual sections unverified by user — expect follow-up tweaks.
+- User has changed theme four times; expect future rethemes — keep all colors routed through CSS variables.
