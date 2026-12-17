@@ -26,7 +26,7 @@ import { siteConfig } from '@/lib/site-config';
 import { isValidWhatsAppPhone } from '@/lib/whatsapp';
 
 const selectClass =
-  'rounded-lg border border-border bg-card px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-[#1877F2]/40 w-full';
+  'rounded-lg border border-gray-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#1877F2]/40 w-full';
 
 interface CalcResult {
   perPageRate: number;
@@ -183,7 +183,7 @@ export function FloatingWidgets() {
             onClick={() => { setOpen(false); setResult(null); setError(''); }}
           />
           <div
-            className="relative z-10 w-full max-w-lg rounded-2xl bg-card shadow-2xl overflow-hidden border border-border"
+            className="relative z-10 w-full max-w-lg rounded-2xl bg-white shadow-2xl overflow-hidden"
             style={{ animation: 'modal-scale-in 0.2s ease-out' }}
           >
             <div className="bg-[#1877F2] px-6 py-4 flex items-center justify-between">
@@ -202,7 +202,7 @@ export function FloatingWidgets() {
             <div className="p-6 max-h-[80vh] overflow-y-auto space-y-4">
               {/* Total Pages — top */}
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-medium text-foreground">Total Pages</label>
+                <label className="text-sm font-medium text-gray-700">Total Pages</label>
                 <input
                   type="number"
                   min={1}
@@ -215,7 +215,7 @@ export function FloatingWidgets() {
 
               {/* Delivery Pincode */}
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-medium text-foreground">Delivery Pincode</label>
+                <label className="text-sm font-medium text-gray-700">Delivery Pincode</label>
                 <input
                   type="text"
                   maxLength={6}
@@ -238,7 +238,7 @@ export function FloatingWidgets() {
 
               {/* Print Type — Dropdown */}
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-medium text-foreground">Color Mode</label>
+                <label className="text-sm font-medium text-gray-700">Color Mode</label>
                 <select
                   value={printType}
                   onChange={(e) => { setPrintType(e.target.value as 'bw' | 'color'); setResult(null); }}
@@ -247,7 +247,7 @@ export function FloatingWidgets() {
                   <option value="bw">Black &amp; White (B&amp;W)</option>
                   <option value="color">Color</option>
                 </select>
-                <p className="text-xs text-muted-foreground">
+                <p className="text-xs text-gray-400">
                   {printType === 'bw'
                     ? `Starts at ${formatINR(bwStart)}/page`
                     : `Starts at ${formatINR(colorStart)}/page`}
@@ -256,7 +256,7 @@ export function FloatingWidgets() {
 
               {/* Page Size — Dropdown */}
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-medium text-foreground">Page Size</label>
+                <label className="text-sm font-medium text-gray-700">Page Size</label>
                 <select
                   value={pageSize}
                   onChange={(e) => { setPageSize(e.target.value); setResult(null); }}
@@ -270,7 +270,7 @@ export function FloatingWidgets() {
 
               {/* Print Side — Dropdown */}
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-medium text-foreground">Print Side</label>
+                <label className="text-sm font-medium text-gray-700">Print Side</label>
                 <select
                   value={side}
                   onChange={(e) => { setSide(e.target.value as 'single' | 'double'); setResult(null); }}
@@ -283,7 +283,7 @@ export function FloatingWidgets() {
 
               {/* Print Orientation — Dropdown */}
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-medium text-foreground">Print Orientation</label>
+                <label className="text-sm font-medium text-gray-700">Print Orientation</label>
                 <select
                   value={orientation}
                   onChange={(e) => { setOrientation(e.target.value as 'portrait' | 'landscape'); setResult(null); }}
@@ -296,7 +296,7 @@ export function FloatingWidgets() {
 
               {/* Paper GSM — Dropdown */}
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-medium text-foreground">Paper Type (GSM)</label>
+                <label className="text-sm font-medium text-gray-700">Paper Type (GSM)</label>
                 <select
                   value={gsm}
                   onChange={(e) => { setGsm(e.target.value as PaperGsm); setResult(null); }}
@@ -310,18 +310,18 @@ export function FloatingWidgets() {
 
               {/* Copies */}
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-medium text-foreground">Copies</label>
+                <label className="text-sm font-medium text-gray-700">Copies</label>
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => { setCopies((c) => Math.max(1, c - 1)); setResult(null); }}
-                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-foreground hover:bg-muted transition-colors"
+                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-gray-300 text-gray-600 hover:bg-gray-50 transition-colors"
                   >
                     <Minus className="h-4 w-4" />
                   </button>
                   <span className="w-10 text-center text-sm font-semibold">{copies}</span>
                   <button
                     onClick={() => { setCopies((c) => c + 1); setResult(null); }}
-                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-foreground hover:bg-muted transition-colors"
+                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-gray-300 text-gray-600 hover:bg-gray-50 transition-colors"
                   >
                     <Plus className="h-4 w-4" />
                   </button>
@@ -330,7 +330,7 @@ export function FloatingWidgets() {
 
               {/* Binding — Dropdown */}
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-medium text-foreground">Binding / Staple Type</label>
+                <label className="text-sm font-medium text-gray-700">Binding / Staple Type</label>
                 <select
                   value={binding}
                   onChange={(e) => { setBinding(e.target.value as OrderItem['binding']); setResult(null); }}
@@ -346,7 +346,7 @@ export function FloatingWidgets() {
 
               {/* Lamination — Dropdown */}
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-medium text-foreground">Lamination</label>
+                <label className="text-sm font-medium text-gray-700">Lamination</label>
                 <select
                   value={lamination}
                   onChange={(e) => { setLamination(e.target.value as 'none' | 'transparent'); setResult(null); }}
@@ -358,17 +358,17 @@ export function FloatingWidgets() {
               </div>
 
               {/* Premium Photo toggle */}
-              <div className="flex items-center justify-between rounded-xl border border-border bg-muted/50 px-4 py-3">
+              <div className="flex items-center justify-between rounded-xl border border-gray-200 bg-gray-50 px-4 py-3">
                 <div>
-                  <p className="text-sm font-medium text-foreground">Premium Photo Prints</p>
-                  <p className="text-xs text-muted-foreground">₹25/page for photo-quality printing</p>
+                  <p className="text-sm font-medium text-gray-700">Premium Photo Prints</p>
+                  <p className="text-xs text-gray-400">₹25/page for photo-quality printing</p>
                 </div>
                 <button
                   role="switch"
                   aria-checked={premiumPhoto}
                   onClick={() => { setPremiumPhoto((p) => !p); setResult(null); }}
                   className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors duration-200 focus:outline-none ${
-                    premiumPhoto ? 'bg-[#1877F2]' : 'bg-muted-foreground/40'
+                    premiumPhoto ? 'bg-[#1877F2]' : 'bg-gray-300'
                   }`}
                 >
                   <span
@@ -381,11 +381,11 @@ export function FloatingWidgets() {
 
               {/* Weight preview */}
               {weightGrams > 0 && (
-                <div className="flex items-center gap-2 rounded-lg bg-muted/50 px-3 py-2 text-xs text-muted-foreground">
-                  <span>Estimated Weight: <strong className="text-foreground">{formatWeight(weightGrams)}</strong></span>
+                <div className="flex items-center gap-2 rounded-lg bg-gray-50 px-3 py-2 text-xs text-gray-500">
+                  <span>Estimated Weight: <strong className="text-gray-700">{formatWeight(weightGrams)}</strong></span>
                   {availableCouriers.length > 0 && (
                     <span className="ml-auto">
-                      Courier: <strong className="text-foreground">{availableCouriers[0].label}</strong> — {availableCouriers[0].cost === 0 ? 'Free' : formatINR(availableCouriers[0].cost)}
+                      Courier: <strong className="text-gray-700">{availableCouriers[0].label}</strong> — {availableCouriers[0].cost === 0 ? 'Free' : formatINR(availableCouriers[0].cost)}
                     </span>
                   )}
                 </div>
@@ -407,7 +407,7 @@ export function FloatingWidgets() {
                   style={{ animation: 'modal-scale-in 0.18s ease-out' }}
                 >
                   <p className="text-sm font-semibold text-[#1877F2] mb-3">Cost Breakdown</p>
-                  <div className="flex justify-between text-sm text-foreground">
+                  <div className="flex justify-between text-sm text-gray-700">
                     <span>Per-Page Rate</span>
                     <span className="font-medium">{formatINR(result.perPageRate)}</span>
                   </div>
@@ -418,7 +418,7 @@ export function FloatingWidgets() {
                     ...(result.photoCost > 0 ? [['Photo Print Cost', result.photoCost] as [string, number]] : []),
                     ['Delivery Charges', result.deliveryCharge],
                   ] as [string, number][]).map(([label, val]) => (
-                    <div key={label} className="flex justify-between text-sm text-foreground">
+                    <div key={label} className="flex justify-between text-sm text-gray-700">
                       <span>{label}</span>
                       <span className="font-medium">{val === 0 && label === 'Delivery Charges' ? 'Free' : formatINR(val)}</span>
                     </div>
@@ -427,7 +427,7 @@ export function FloatingWidgets() {
                     <span>Grand Total</span>
                     <span>{formatINR(result.grandTotal)}</span>
                   </div>
-                  <p className="text-xs text-muted-foreground pt-1">* Estimate only. Final price may vary by file count &amp; weight.</p>
+                  <p className="text-xs text-gray-400 pt-1">* Estimate only. Final price may vary by file count &amp; weight.</p>
                 </div>
               )}
             </div>
